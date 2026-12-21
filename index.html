@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DermaClinique București — Dermatologie Clinică & Estetică Medicală</title>
+  <meta name="description" content="Clinică de dermatologie, dermatoscopie digitală, tratamente laser și estetică medicală minim invazivă în București. Programări online rapide." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F5F9F8',
+              100: '#E2F0ED',
+              600: '#0F766E',
+              700: '#0D5E58',
+              900: '#112A28',
+            },
+            sand: '#FAF8F5'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-sand text-stone-800 font-sans antialiased">
+
+  <!-- HEADER / NAV -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-serif font-bold text-xl">D</div>
+        <div>
+          <span class="font-serif font-bold text-xl tracking-tight text-stone-900 block leading-none">DermaClinique</span>
+          <span class="text-[11px] uppercase tracking-widest text-stone-500">Dermatologie & Estetică</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
+        <a href="#tratamente" class="hover:text-brand-600 transition">Tratamente</a>
+        <a href="#cum-decurge" class="hover:text-brand-600 transition">Cum decurge vizita</a>
+        <a href="#tarife" class="hover:text-brand-600 transition">Tarife</a>
+        <a href="#echipa" class="hover:text-brand-600 transition">Medici</a>
+        <a href="#contact" class="hover:text-brand-600 transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a id="nav-phone" href="tel:+40740000000" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-stone-300 text-stone-700 text-sm font-medium hover:bg-stone-100 transition">
+          <span>0740 000 000</span>
+        </a>
+        <button onclick="openBooking()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">
+          Programează-te
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden pt-10 pb-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-700 text-xs font-semibold tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+          Clinică Medicală Autorizată • Sector 2, București
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-stone-900 leading-tight">
+          Sănătatea și estetica pielii tale, ghidate digital de medici specialiști.
+        </h1>
+
+        <p class="text-stone-600 text-base sm:text-lg leading-relaxed max-w-xl">
+          De la dermatoscopie computerizată pentru verificarea alunițelor și tratamentul acneei, până la proceduri laser și estetică injectabilă cu aspect natural.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+          <button onclick="openBooking()" class="px-7 py-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-base shadow-md transition flex items-center justify-center gap-2">
+            <span>Programează Consultație Online</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </button>
+          <a id="hero-phone" href="tel:+40740000000" class="px-6 py-4 rounded-xl bg-white border border-stone-300 hover:bg-stone-50 text-stone-800 font-semibold text-base transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            <span>Sună Recepția</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-stone-200 max-w-lg">
+          <div>
+            <p class="font-bold text-xl text-stone-900">4.9 ★</p>
+            <p class="text-xs text-stone-500">Recenzii Google Maps</p>
+          </div>
+          <div>
+            <p class="font-bold text-xl text-stone-900">30 min</p>
+            <p class="text-xs text-stone-500">Consult fără grabă</p>
+          </div>
+          <div>
+            <p class="font-bold text-xl text-stone-900">3D / HD</p>
+            <p class="text-xs text-stone-500">Dermatoscopie digitală</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="relative rounded-3xl overflow-hidden shadow-xl border border-stone-200 bg-stone-200 aspect-[4/5]">
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Cabinet Dermatologie Modern" class="w-full h-full object-cover" />
+          <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur p-4 rounded-2xl shadow-lg">
+            <p class="text-xs font-semibold text-brand-600 uppercase tracking-wider">Disponibilitate săptămâna aceasta</p>
+            <p class="text-sm font-medium text-stone-800 mt-0.5">Confirmare automată în calendarul clinicii în mai puțin de 1 minut.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALITATI / TRATAMENTE -->
+  <section id="tratamente" class="py-16 bg-white border-y border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600">Arii de Expertiză</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-2">Tratamente medicale și estetice adaptate tenului tău</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-sand border border-stone-200/80 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-bold mb-4">01</div>
+            <h3 class="font-bold text-lg text-stone-900 mb-2">Dermatologie Clinică</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">Diagnostic și scheme moderne pentru acnee, rozacee, dermatită, psoriazis și afecțiuni ale scalpului.</p>
+          </div>
+          <p class="text-xs font-semibold text-brand-600 mt-5">Adulți & Copii</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-sand border border-stone-200/80 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-bold mb-4">02</div>
+            <h3 class="font-bold text-lg text-stone-900 mb-2">Harta Alunițelor</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">Dermatoscopie digitală cu stocarea imaginilor pentru monitorizarea în timp și excizii micro-chirurgicale.</p>
+          </div>
+          <p class="text-xs font-semibold text-brand-600 mt-5">Control preventiv</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-sand border border-stone-200/80 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-bold mb-4">03</div>
+            <h3 class="font-bold text-lg text-stone-900 mb-2">Estetică Injectabilă</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">Corecție riduri de expresie, volumetrie facială și conturare buze cu acid hialuronic premium, dozat natural.</p>
+          </div>
+          <p class="text-xs font-semibold text-brand-600 mt-5">Rezultate armonioase</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-sand border border-stone-200/80 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-bold mb-4">04</div>
+            <h3 class="font-bold text-lg text-stone-900 mb-2">Laser & Rejuvenare</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">Terapie laser vasculară, estompare cicatrici post-acneice, pete pigmentare, peeling chimic și mezoterapie.</p>
+          </div>
+          <p class="text-xs font-semibold text-brand-600 mt-5">Recuperare rapidă</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUM DECURGE VIZITA (4 PASI) -->
+  <section id="cum-decurge" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600">Protocol Medical Clar</span>
+        <h2 class="font-serif text-3xl font-bold text-stone-900 mt-2">Cum decurge o vizită la DermaClinique?</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-stone-200">
+          <span class="text-3xl font-serif font-bold text-brand-600">1.</span>
+          <h3 class="font-bold text-stone-900 mt-2 mb-1.5">Evaluare & Diagnostic</h3>
+          <p class="text-sm text-stone-600">Analiză clinică detaliată și examinare cu dermatoscopul digital în cadrul consultației inițiale.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-stone-200">
+          <span class="text-3xl font-serif font-bold text-brand-600">2.</span>
+          <h3 class="font-bold text-stone-900 mt-2 mb-1.5">Plan & Costuri Clare</h3>
+          <p class="text-sm text-stone-600">Primești opțiunile de tratament și costul exact înainte de orice intervenție sau procedură estetică.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-stone-200">
+          <span class="text-3xl font-serif font-bold text-brand-600">3.</span>
+          <h3 class="font-bold text-stone-900 mt-2 mb-1.5">Procedură cu Confort</h3>
+          <p class="text-sm text-stone-600">Intervenții minim invazive cu anestezie topică sau locală, folosind substanțe sigilate, deschise în fața ta.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-stone-200">
+          <span class="text-3xl font-serif font-bold text-brand-600">4.</span>
+          <h3 class="font-bold text-stone-900 mt-2 mb-1.5">Rutină & Control</h3>
+          <p class="text-sm text-stone-600">Pleci cu schema scrisă de îngrijire acasă și programarea controlului de monitorizare.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARIFE TRANSPARENTE (3 CARDURI + ACORDEON COMPLET) -->
+  <section id="tarife" class="py-16 bg-white border-y border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600">Tarife Transparente</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-2">Cele mai solicitate consultații și proceduri</h2>
+        <p class="text-stone-600 text-sm mt-2">Fără costuri ascunse. Plata se efectuează la recepția clinicii (numerar sau card) după consultație.</p>
+      </div>
+
+      <!-- 3 Carduri Principale -->
+      <div class="grid md:grid-cols-3 gap-6 mb-10">
+        <!-- Card 1 -->
+        <div class="rounded-2xl border border-stone-200 p-7 bg-sand flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-stone-200 text-stone-700">Consultativ</span>
+            <h3 class="font-bold text-xl text-stone-900 mt-4">Consultație + Dermatoscopie</h3>
+            <div class="mt-3 mb-5">
+              <span class="text-3xl font-bold text-stone-900">250 RON</span>
+              <span class="text-xs text-stone-500 block">durată aprox. 30 minute</span>
+            </div>
+            <ul class="space-y-2.5 text-sm text-stone-600 border-t border-stone-200 pt-4">
+              <li>✓ Examinare clinică completă piele / scalp</li>
+              <li>✓ Verificare 1–3 alunițe cu dermatoscopul</li>
+              <li>✓ Rețetă și rutină personalizată de îngrijire</li>
+            </ul>
+          </div>
+          <button onclick="openBooking()" class="mt-7 w-full py-3 rounded-xl border border-brand-600 text-brand-700 font-semibold text-sm hover:bg-brand-50 transition">
+            Rezervă Consultația
+          </button>
+        </div>
+
+        <!-- Card 2 (Evidentiat) -->
+        <div class="rounded-2xl border-2 border-brand-600 p-7 bg-white shadow-lg flex flex-col justify-between relative">
+          <div>
+            <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-brand-600 text-white">Recomandat</span>
+            <h3 class="font-bold text-xl text-stone-900 mt-4">Harta Digitală a Alunițelor</h3>
+            <div class="mt-3 mb-5">
+              <span class="text-3xl font-bold text-stone-900">450 RON</span>
+              <span class="text-xs text-stone-500 block">scanare corporală + arhivare foto</span>
+            </div>
+            <ul class="space-y-2.5 text-sm text-stone-600 border-t border-stone-200 pt-4">
+              <li>✓ Evaluare dermatoscopică extinsă</li>
+              <li>✓ Salvare imagini HD pentru comparație anuală</li>
+              <li>✓ Raport medical scris și recomandări clare</li>
+            </ul>
+          </div>
+          <button onclick="openBooking()" class="mt-7 w-full py-3 rounded-xl bg-brand-600 text-white font-semibold text-sm hover:bg-brand-700 transition">
+            Programează Evaluarea
+          </button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="rounded-2xl border border-stone-200 p-7 bg-sand flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800">Estetică Medicală</span>
+            <h3 class="font-bold text-xl text-stone-900 mt-4">Acid Hialuronic / Volumetrie</h3>
+            <div class="mt-3 mb-5">
+              <span class="text-3xl font-bold text-stone-900">1.350 RON</span>
+              <span class="text-xs text-stone-500 block">seringă sigilată 1 ml (Juvederm / Teosyal)</span>
+            </div>
+            <ul class="space-y-2.5 text-sm text-stone-600 border-t border-stone-200 pt-4">
+              <li>✓ Evaluare proporții faciale înainte de injectare</li>
+              <li>✓ Anestezie locală inclusă pentru confort</li>
+              <li>✓ Control gratuit la 14 zile post-procedură</li>
+            </ul>
+          </div>
+          <button onclick="openBooking()" class="mt-7 w-full py-3 rounded-xl border border-brand-600 text-brand-700 font-semibold text-sm hover:bg-brand-50 transition">
+            Programează Procedura
+          </button>
+        </div>
+      </div>
+
+      <!-- Buton Deschidere Lista Completa de Preturi -->
+      <div class="max-w-4xl mx-auto">
+        <button onclick="toggleFullPrices()" class="w-full py-4 px-6 rounded-2xl bg-stone-100 hover:bg-stone-200/80 text-stone-800 font-semibold text-sm flex items-center justify-between transition">
+          <span>Vezi lista completă de tarife (Dermatologie, Mică Chirurgie, Estetică & Laser)</span>
+          <span id="price-arrow" class="text-lg transition-transform duration-200">▾</span>
+        </button>
+
+        <div id="full-prices-box" class="hidden mt-4 rounded-2xl border border-stone-200 bg-white p-6 space-y-6">
+          <div>
+            <h4 class="font-bold text-sm uppercase tracking-wider text-brand-600 mb-3">Consultații & Controale</h4>
+            <div class="divide-y divide-stone-100 text-sm">
+              <div class="py-2.5 flex justify-between"><span>Consultație Dermatologie Clinică</span><span class="font-semibold">200 RON</span></div>
+              <div class="py-2.5 flex justify-between"><span>Control Dermatologic (în primele 30 zile)</span><span class="font-semibold">120 RON</span></div>
+              <div class="py-2.5 flex justify-between"><span>Consultație Estetică Medicală (se deduce din procedură)</span><span class="font-semibold">200 RON</span></div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-sm uppercase tracking-wider text-brand-600 mb-3">Mică Chirurgie & Proceduri Cabinet</h4>
+            <div class="divide-y divide-stone-100 text-sm">
+              <div class="py-2.5 flex justify-between"><span>Electrocauterizare papiloame / veruci (1–5 leziuni)</span><span class="font-semibold">300 RON</span></div>
+              <div class="py-2.5 flex justify-between"><span>Crioterapie leziuni cutanate / ședință</span><span class="font-semibold">200 RON</span></div>
+              <div class="py-2.5 flex justify-between"><span>Excizie chirurgicală nev (aluniță) + sutură estetică</span><span class="font-semibold">650 RON</span></div>
+              <div class="py-2.5 flex justify-between"><span>Examen histopatologic piesă excizată</span><span class="font-semibold">250 RON</span></div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-sm uppercase tracking-wider text-brand-600 mb-3">Estetică Injectabilă & Laser</h4>
+            <div class="divide-y divide-stone-100 text-sm">
+              <div class="py-2.5 flex justify-between"><span>Toxină Botulinică riduri expresie (1 zonă / 3 zone)</span><span class="font-semibold">650 / 1.450 RON</span></div>
+              <div class="py-2.5 flex justify-between"><span>Biorevitalizare / Skinbooster (Profhilo / Jalupro)</span><span class="font-semibold">1.200 RON</span></div>
+              <div class="py-2.5 flex justify-between"><span>Peeling Chimic Medical (acnee / melasmă)</span><span class="font-semibold">400 RON</span></div>
+              <div class="py-2.5 flex justify-between"><span>Laser CO2 Fracționat (cicatrici acnee / rejuvenare față)</span><span class="font-semibold">1.100 RON</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banda Facilitati Plata -->
+        <div class="mt-6 p-4 rounded-xl bg-brand-50 border border-brand-100 text-center text-sm text-stone-700">
+          <strong>Facilități de plată:</strong> Pentru pachetele de tratament laser și procedurile complexe sunt disponibile opțiuni de plată în rate prin cardurile partenere la recepție.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECHIPA MEDICALA -->
+  <section id="echipa" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600">Echipa Medicală</span>
+        <h2 class="font-serif text-3xl font-bold text-stone-900 mt-2">Medici dermatologi cu experiență clinică</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80" alt="Dr. Elena Marinescu" class="w-full h-64 object-cover" />
+          <div class="p-6">
+            <span class="text-xs font-semibold text-brand-600">Medic Primar Dermatovenerologie</span>
+            <h3 class="font-bold text-lg text-stone-900 mt-1">Dr. Elena Marinescu</h3>
+            <p class="text-sm text-stone-600 mt-2">Supraspecializare în dermatoscopie digitală, onco-dermatologie și micro-chirurgie cutanată.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=700&q=80" alt="Dr. Andreea Vlad" class="w-full h-64 object-cover" />
+          <div class="p-6">
+            <span class="text-xs font-semibold text-brand-600">Medic Specialist Dermatologie & Estetică</span>
+            <h3 class="font-bold text-lg text-stone-900 mt-1">Dr. Andreea Vlad</h3>
+            <p class="text-sm text-stone-600 mt-2">Trainer terapii injectabile minim invazive, protocoale anti-acnee și rejuvenare laser.</p>
+          </div>
+        </div>
+
+        <div class="bg-brand-900 text-white rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-brand-100">Recenzii Verificate</span>
+            <p class="font-serif text-xl mt-4 leading-relaxed">„Am mers pentru verificarea alunițelor și un plan pentru acnee. Mi s-a explicat fiecare pas cu răbdare, fără să mi se recomande proceduri inutile.”</p>
+            <p class="text-xs text-stone-300 mt-4">— Ioana M., pacientă verificată Google</p>
+          </div>
+          <button onclick="openBooking()" class="mt-8 w-full py-3.5 rounded-xl bg-white text-brand-900 font-semibold text-sm hover:bg-stone-100 transition">
+            Alege ziua și ora în calendar
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & HARTA -->
+  <section id="contact" class="py-16 bg-white border-t border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-5">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600">Locație & Program</span>
+        <h2 class="font-serif text-3xl font-bold text-stone-900">Te așteptăm în clinica noastră din Sectorul 2</h2>
+        <div class="space-y-3 text-sm text-stone-600 pt-2">
+          <p><strong class="text-stone-900 block">Adresă:</strong> Bd. Ferdinand I nr. 48, Sector 2, București (aproape de Piața Iancului / Foișorul de Foc)</p>
+          <p><strong class="text-stone-900 block">Telefon Recepție:</strong> <a id="footer-phone" href="tel:+40740000000" class="text-brand-600 font-semibold">0740 000 000</a></p>
+          <p><strong class="text-stone-900 block">Program Clinică:</strong> Luni – Vineri: 09:00 – 20:00 | Sâmbătă: 09:00 – 14:00</p>
+          <p><strong class="text-stone-900 block">Email administrativ:</strong> contact@dermaclinique-demo.ro</p>
+        </div>
+        <div class="pt-3">
+          <button onclick="openBooking()" class="px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">
+            Deschide Calendarul de Programări
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-stone-200 h-80 bg-stone-100">
+        <iframe
+          title="Harta DermaClinique"
+          src="https://www.google.com/maps?q=Bulevardul+Ferdinand+I+Bucuresti&output=embed"
+          class="w-full h-full border-0"
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-stone-900 text-stone-400 py-8 text-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 DermaClinique București. Toate drepturile rezervate.</p>
+      <div class="flex gap-5">
+        <a href="#" class="hover:text-white">Politica de confidențialitate</a>
+        <a href="#" class="hover:text-white">Termeni și condiții</a>
+        <a href="#" class="hover:text-white">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL PROGRAMARE (FALLBACK DEMO DACA NU E SETAT LINKUL CAL.COM INCA) -->
+  <div id="demo-booking-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeDemoModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 text-stone-600 hover:bg-stone-200">✕</button>
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Programare Online Rapidă</span>
+      <h3 class="font-serif text-2xl font-bold text-stone-900 mt-1">Rezervă intervalul dorit</h3>
+      <p class="text-xs text-stone-500 mt-1 mb-4">Completează detaliile și confirmarea intră direct la recepția clinicii.</p>
+
+      <form onsubmit="submitQuickBooking(event)" class="space-y-3 text-sm">
+        <div>
+          <label class="block font-medium text-stone-700 mb-1">Nume și prenume</label>
+          <input id="bk-name" type="text" required placeholder="Ex: Maria Popescu" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:border-brand-600" />
+        </div>
+        <div>
+          <label class="block font-medium text-stone-700 mb-1">Telefon</label>
+          <input id="bk-phone" type="tel" required placeholder="07xx xxx xxx" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:border-brand-600" />
+        </div>
+        <div>
+          <label class="block font-medium text-stone-700 mb-1">Serviciul dorit</label>
+          <select id="bk-service" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:border-brand-600">
+            <option>Consultație + Dermatoscopie (250 RON)</option>
+            <option>Harta Digitală a Alunițelor (450 RON)</option>
+            <option>Tratament Acnee / Ten</option>
+            <option>Estetică Injectabilă (Acid Hialuronic / Botox)</option>
+            <option>Procedură Laser / Peeling</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-medium text-stone-700 mb-1">Ziua / intervalul preferat</label>
+          <input id="bk-time" type="text" required placeholder="Ex: Joi după ora 16:00" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:border-brand-600" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold transition mt-2">
+          Trimite Programarea
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ASISTENT VIRTUAL AI LOCAL (FARA API KEY EXPUS) -->
+  <div class="fixed bottom-5 right-5 z-40">
+    <div id="ai-chat-window" class="hidden mb-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden">
+      <div class="bg-brand-600 text-white px-4 py-3.5 flex items-center justify-between">
+        <div>
+          <p class="font-semibold text-sm">Asistent Virtual DermaClinique</p>
+          <p class="text-[11px] text-brand-100">Răspuns imediat • Tarife & Programări</p>
+        </div>
+        <button onclick="toggleChat()" class="text-white/80 hover:text-white text-lg">✕</button>
+      </div>
+
+      <div id="ai-messages" class="p-4 h-72 overflow-y-auto space-y-3 text-sm bg-stone-50">
+        <div class="bg-white p-3 rounded-xl border border-stone-200 text-stone-700">
+          Bună! Sunt asistentul virtual al clinicii. Cu ce informație te pot ajuta rapid?
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="askBot('tarife')" class="px-2.5 py-1.5 rounded-lg bg-brand-50 border border-brand-100 text-brand-700 text-xs font-medium hover:bg-brand-100">Tarife consultații</button>
+          <button onclick="askBot('alunite')" class="px-2.5 py-1.5 rounded-lg bg-brand-50 border border-brand-100 text-brand-700 text-xs font-medium hover:bg-brand-100">Control alunițe</button>
+          <button onclick="askBot('estetica')" class="px-2.5 py-1.5 rounded-lg bg-brand-50 border border-brand-100 text-brand-700 text-xs font-medium hover:bg-brand-100">Acid hialuronic / Botox</button>
+          <button onclick="askBot('programare')" class="px-2.5 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-medium hover:bg-brand-700">Vreau programare</button>
+        </div>
+      </div>
+
+      <form onsubmit="handleUserChat(event)" class="p-2.5 bg-white border-t border-stone-200 flex gap-2">
+        <input id="ai-input" type="text" placeholder="Scrie o întrebare (ex: preț acnee)..." class="flex-1 px-3 py-2 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-brand-600" />
+        <button type="submit" class="px-3.5 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700">Trimite</button>
+      </form>
+    </div>
+
+    <button onclick="toggleChat()" class="ml-auto flex items-center gap-2.5 px-4 py-3 rounded-full bg-stone-900 hover:bg-stone-800 text-white shadow-xl text-sm font-semibold transition">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+      <span>Asistent Clinică</span>
+    </button>
+  </div>
+
+  <!-- CAL.COM OFFICIAL EMBED SCRIPT -->
+  <script>
+    // =========================================================================
+    // CONFIGURARE RAPIDA (Schimba doar aceste 3 linii pentru orice clinica!)
+    // =========================================================================
+    const CLINIC_CONFIG = {
+      calLink: "cristian-ionut-tanase-f3gcth/consultatie-dermatologica",
+      phoneDisplay: "0740 000 000",
+      whatsappNumber: "40740000000"
+    };
+
+    // Actualizare automata numere telefon in pagina
+    document.querySelectorAll('#nav-phone, #hero-phone, #footer-phone').forEach(el => {
+      el.href = 'tel:+' + CLINIC_CONFIG.whatsappNumber;
+      if (el.id !== 'hero-phone') el.textContent = CLINIC_CONFIG.phoneDisplay;
+    });
+
+    // Incarcare Cal.com Pop-up daca este completat calLink
+    (function (C, A, L) {
+      let p = function (a, ar) { a.q.push(ar); };
+      let d = C.document;
+      C.Cal = C.Cal || function () {
+        let cal = C.Cal;
+        let ar = arguments;
+        if (!cal.loaded) {
+          cal.ns = {};
+          cal.q = cal.q || [];
+          d.head.appendChild(d.createElement("script")).src = A;
+          cal.loaded = true;
+        }
+        if (ar[0] === L) {
+          const api = function () { p(api, arguments); };
+          const namespace = ar[1];
+          api.q = api.q || [];
+          typeof namespace === "string" ? (cal.ns[namespace] = api) && p(api, ar) : p(cal, ar);
+          return;
+        }
+        p(cal, ar);
+      };
+    })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init", { origin: "https://cal.com" });
+    Cal("ui", { theme: "light", styles: { branding: { brandColor: "#0F766E" } } });
+
+    function openBooking() {
+      if (CLINIC_CONFIG.calLink && CLINIC_CONFIG.calLink.trim() !== "") {
+        Cal("modal", {
+          calLink: CLINIC_CONFIG.calLink.trim(),
+          config: { layout: "month_view", theme: "light" }
+        });
+      } else {
+        document.getElementById('demo-booking-modal').classList.remove('hidden');
+      }
+    }
+
+    function closeDemoModal() {
+      document.getElementById('demo-booking-modal').classList.add('hidden');
+    }
+
+    function submitQuickBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('bk-name').value;
+      const phone = document.getElementById('bk-phone').value;
+      const service = document.getElementById('bk-service').value;
+      const time = document.getElementById('bk-time').value;
+      const msg = `Bună ziua! Doresc o programare la DermaClinique:%0A• Nume: ${encodeURIComponent(name)}%0A• Telefon: ${encodeURIComponent(phone)}%0A• Serviciu: ${encodeURIComponent(service)}%0A• Preferință: ${encodeURIComponent(time)}`;
+      window.open(`https://wa.me/${CLINIC_CONFIG.whatsappNumber}?text=${msg}`, '_blank');
+      closeDemoModal();
+    }
+
+    function toggleFullPrices() {
+      const box = document.getElementById('full-prices-box');
+      const arrow = document.getElementById('price-arrow');
+      box.classList.toggle('hidden');
+      arrow.style.transform = box.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    // Logica Asistent Virtual
+    function toggleChat() {
+      document.getElementById('ai-chat-window').classList.toggle('hidden');
+    }
+
+    function appendMsg(html, isUser = false) {
+      const box = document.getElementById('ai-messages');
+      const div = document.createElement('div');
+      div.className = isUser
+        ? 'ml-auto max-w-[85%] bg-brand-600 text-white p-3 rounded-xl'
+        : 'bg-white p-3 rounded-xl border border-stone-200 text-stone-700';
+      div.innerHTML = html;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function askBot(topic) {
+      const replies = {
+        tarife: 'Consultația dermatologică este <strong>200 RON</strong> (sau <strong>250 RON</strong> cu dermatoscopie inclusă). Lista completă este în secțiunea Tarife. <br><button onclick="openBooking()" class="mt-2 px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-semibold">Deschide Calendarul</button>',
+        alunite: 'Verificarea alunițelor se face prin dermatoscopie digitală fără durere (250 RON până la 3 leziuni sau 450 RON harta completă cu arhivare HD). <br><button onclick="openBooking()" class="mt-2 px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-semibold">Programează Control</button>',
+        estetica: 'Lucrăm cu produse sigilate premium: Acid Hialuronic 1 ml (1.350 RON), Toxină Botulinică (de la 650 RON) și Laser CO2 (1.100 RON). <br><button onclick="openBooking()" class="mt-2 px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-semibold">Rezervă Evaluare</button>',
+        programare: 'Poți alege direct ziua și ora disponibilă în calendarul nostru online: <br><button onclick="openBooking()" class="mt-2 px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-semibold">Programează-te Acum</button>'
+      };
+      appendMsg(replies[topic]);
+    }
+
+    function handleUserChat(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-input');
+      const text = input.value.trim();
+      if (!text) return;
+      appendMsg(text, true);
+      input.value = '';
+
+      const q = text.toLowerCase();
+      let reply = 'Pentru o recomandare medicală exactă îți sugerăm o consultație (200–250 RON). Ne găsești Luni–Vineri 09:00–20:00 și Sâmbătă 09:00–14:00. <br><button onclick="openBooking()" class="mt-2 px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-semibold">Rezervă în Calendar</button>';
+
+      if (q.includes('pret') || q.includes('preț') || q.includes('cat costa') || q.includes('tarif')) {
+        reply = 'Consultația este 200 RON (250 RON cu dermatoscopie), harta alunițelor 450 RON, iar procedurile cu acid hialuronic pornesc de la 1.350 RON. Avem și plată în rate la recepție.';
+      } else if (q.includes('alunit') || q.includes('aluniț') || q.includes('excizie')) {
+        reply = 'Realizăm atât dermatoscopie digitală (250–450 RON), cât și excizii micro-chirurgicale cu sutură estetică (650 RON). <br><button onclick="openBooking()" class="mt-2 px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-semibold">Programează Verificare</button>';
+      } else if (q.includes('buze') || q.includes('acid') || q.includes('botox') || q.includes('laser')) {
+        reply = 'Procedurile estetice (Acid Hialuronic 1.350 RON, Botox de la 650 RON, Laser 1.100 RON) includ anestezie locală și control la 14 zile. <br><button onclick="openBooking()" class="mt-2 px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-semibold">Programează Evaluare</button>';
+      } else if (q.includes('adres') || q.includes('unde') || q.includes('program') || q.includes('orar')) {
+        reply = 'Suntem pe Bd. Ferdinand I nr. 48, Sector 2, București. Program: Luni–Vineri 09:00–20:00, Sâmbătă 09:00–14:00.';
+      }
+      setTimeout(() => appendMsg(reply), 250);
+    }
+  </script>
+</body>
+</html>
